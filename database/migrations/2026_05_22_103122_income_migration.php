@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('incomes', function(Blueprint $table){
             $table->id();
-            $table->int('amount');
+            $table->decimal('amount', 15,2);
             $table->string("source");
             $table->timestamps();
         });

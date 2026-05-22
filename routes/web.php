@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Income_controller;
+use App\Http\Controllers\IncomeController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/pemasukan', [Income_controller::class, 'index']);
+Route::get('/pemasukan', [IncomeController::class, 'index']);
