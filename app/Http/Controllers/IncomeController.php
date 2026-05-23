@@ -12,4 +12,25 @@ class IncomeController extends Controller
 
         return view('pemasukan.index', compact('incomes'));
     }
+
+    public function store(Request $request){
+        $request->validate([
+            'amount' => 'required',    
+            'source' => 'required|string|max:100', 
+        ]);
+
+        Income::create([
+            'amount' => $request->amount,
+            'source' => $request->source
+        ]);
+
+        return redirect('/pemasukan');
+    }
+
+    public function destroy($id){
+        $income = Income::findOrFail($id);
+        $income->delete();
+        
+        return redirect('/pemasukan');
+    }
 }

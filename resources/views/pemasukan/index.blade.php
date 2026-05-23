@@ -1,33 +1,48 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Daftar Pemasukan</title>
-</head>
-<body>
-    <h1>Riwayat Pemasukan Keuangan</h1>
+@extends('layouts.app')
 
-    @if($incomes->isEmpty())
-        <p>Belum ada data pemasukan.</p>
-    @else
-        <table border="1" cellpadding="10" cellspacing="0">
-            <thead>
+@section('content')
+@if($incomes->isEmpty())
+    <p>Belum ada data pemasukan.</p>
+@else
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Riwayat Pemasukan Keuangan</h1>
+            
+            <button onclick="bukaModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-semibold text-sm transition">
+                + Tambah Pemasukan
+            </button>
+        </div>
+        <table class="w-full border-collapse border border-gray-200">
+            <thead class="bg-gray-50">
                 <tr>
-                    <th>No</th>
-                    <th>Sumber (Source)</th>
-                    <th>Jumlah (Amount)</th>
+                    <th class="border border-gray-200 p-3 text-left">No</th>
+                    <th class="border border-gray-200 p-3 text-left">Sumber</th>
+                    <th class="border border-gray-200 p-3 text-left">Jumlah</th>
+                    <th>action</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($incomes as $index => $income)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>{{ $income->source }}</td>
-                        <td>Rp {{ number_format($income->amount, 0, ',', '.') }}</td>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-200 p-3">{{ $index + 1 }}</td>
+                        <td class="border border-gray-200 p-3">{{ $income->source }}</td>
+                        <td class="border border-gray-200 p-3">Rp {{ number_format($income->amount, 0, ',', '.') }}</td>
+                        <td class="border border-gray-200 p-3 text-center">
+                            <form action="/pemasukan/{{ $income->id }}" method="POST" onsubmit="return confirm('Yakin mau hapus catatan ini?')">
+                                @csrf
+                                @method('DELETE') 
+                                <button type="submit" class="text-red-600 hover:text-red-800 font-semibold text-sm transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-    @endif
-</body>
-</html>
+    </div>
+@endif
+
+@include('pemasukan.form')
+
+@endsection

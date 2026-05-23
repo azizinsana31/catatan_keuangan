@@ -8,3 +8,7 @@ Route::get('/', function () {
 });
 
 Route::get('/pemasukan', [IncomeController::class, 'index']);
+
+Route::post('/pemasukan', [IncomeController::class, 'store']);
+
+Route::delete('/pemasukan/{id}', [IncomeController::class, 'destroy']);
