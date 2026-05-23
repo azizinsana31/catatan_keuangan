@@ -24,6 +24,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             IncomeSeeder::class,
+            ExpenseSeeder::class,
         ]);        
+
+
     }
 }
